@@ -1,3 +1,4 @@
+# C03: variables and changing a numeric value
 name = "Anna"
 age = 33
 height = 1.72
