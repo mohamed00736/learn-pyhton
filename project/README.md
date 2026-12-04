@@ -15,11 +15,11 @@ the data in a text file between runs.
 - A missing file means an empty list; a damaged file prints `Cannot read the data`
   and is not overwritten.
 
-## Increment plan
+## Increment plan (history)
 
-1. README with the plan (this file).
+1. README with the plan.
 2. Functions, a list and the menu (`main.py`).
-3. Persistent data: `load` and `save`.
+3. Persistent data: `load` and `save` (`expenses.txt` is in `.gitignore`).
 4. Validation and error handling: `amount()`.
 5. Tests in `test_main.py`.
 6. README completed and the project handed in.
@@ -31,6 +31,26 @@ cd project
 python3 main.py
 ```
 
+Run the tests from the same folder:
+
+```
+python3 test_main.py
+```
+
 ## Tests
 
-To be completed in increment 5.
+| Case | Input | Expected result |
+| --- | --- | --- |
+| Typical | `1`, `100`, `1`, `250`, `2`, `0` | `350` |
+| Invalid amount | `1`, `abc` | `Invalid amount` |
+| Boundary | `1`, `0` | `Invalid amount` |
+| Negative | `1`, `-5` | `Invalid amount` |
+| Unknown option | `7` | `Unknown option` |
+| Empty list | `2` | `0` |
+| Running again | `2` after a restart | the previous total (data loaded from the file) |
+| Automated | `python3 test_main.py` | `OK` |
+
+## Limitations
+
+- Amounts are whole cents only.
+- One user, one local data file.
